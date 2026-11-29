@@ -9,11 +9,12 @@ import {
   MailSearch,
   Monitor,
   Network,
+  Terminal,
   Workflow,
   type LucideIcon,
 } from 'lucide-react';
 
-export type ReleaseKey = 'secretary' | 'tunnel' | 'profit' | 'localMonitor' | 'mailweek' | 'multiAgentWorkspace' | 'tokenBar' | 'next';
+export type ReleaseKey = 'agentDesk' | 'secretary' | 'tunnel' | 'profit' | 'localMonitor' | 'mailweek' | 'multiAgentWorkspace' | 'tokenBar' | 'next';
 export type DownloadableReleaseKey = Exclude<ReleaseKey, 'next'>;
 export type ReleaseKind = 'software' | 'skill';
 
@@ -42,6 +43,7 @@ export type ReleaseItem = {
   platform: string;
   primaryDownload?: ReleaseDownload;
   links?: ReleaseDownload[];
+  resources?: Array<{ label: string; href: string }>;
   specs?: Array<{
     label: string;
     value: string;
@@ -58,7 +60,53 @@ export const legacyDownload = (path: string) =>
 export const githubAsset = (path: string) =>
   `https://github.com/miller7-lan/myweb/raw/main/${encodeURI(path)}`;
 
+const agentDeskReleaseAssets = 'https://github.com/miller7-lan/agentdesk/releases/download/v0.2.7-migration';
+
 export const releases: ReleaseItem[] = [
+  {
+    key: 'agentDesk',
+    kind: 'software',
+    title: 'AgentDesk v0.2.7',
+    subtitle: '多 Agent 编程工作台 · 通用迁移版',
+    date: '2026.11.18 · RELEASE',
+    node: 'Node 07',
+    icon: Terminal,
+    body: 'AgentDesk 的 GitHub 公开安装版，支持独立模型会话与多 Agent 群聊。通用安装包为未签名构建。启用会话前需配置兼容的服务端与模型账号，并登记本机设备公钥。',
+    status: '通用迁移版',
+    platform: 'macOS Apple Silicon / Windows x64',
+    primaryDownload: {
+      label: '下载 macOS arm64 DMG (124 MB)',
+      href: `${agentDeskReleaseAssets}/AgentDesk-0.2.7-arm64.dmg`,
+      sha256: '746c826e5f75b4d834fa1743f299c3bf738408cf43309d86b0ba7ccbe356ab5f',
+    },
+    links: [
+      {
+        label: 'Windows x64 安装程序 EXE (123 MB)',
+        href: `${agentDeskReleaseAssets}/AgentDesk-0.2.7-ac66d01-setup.exe`,
+        sha256: '70de4b3408863b279d3ca59bd53e6d70c2ae753b808d634a391a3b22764aa594',
+      },
+      {
+        label: 'Windows x64 迁移 ZIP (130 MB)',
+        href: `${agentDeskReleaseAssets}/AgentDesk-0.2.7-windows-x64-migration.zip`,
+        sha256: 'bec3a52ad1c99cf0c4fca84947faa91b36708fe7c0c00a83ddb9f81b0ae83ff0',
+      },
+      {
+        label: '接入配置模板 ZIP (4.8 KB)',
+        href: `${agentDeskReleaseAssets}/AgentDesk-connection-templates.zip`,
+        sha256: '06ae4cb2881fc796205722fb0de56e576ab90f26132dca2c0d9dba5d98e8f0ef',
+      },
+    ],
+    resources: [
+      { label: '新电脑接入指南', href: 'https://github.com/miller7-lan/agentdesk/blob/v0.2.7-migration/docs/MIGRATION.md' },
+      { label: 'GitHub 发行说明', href: 'https://github.com/miller7-lan/agentdesk/releases/tag/v0.2.7-migration' },
+    ],
+    scenes: [
+      'macOS Apple Silicon 用户可用 DMG 安装，再下载接入配置模板。',
+      'Windows 迁移 ZIP 同时提供安装程序、接入指南和配置模板。已有接入配置时可单独下载安装程序。',
+      '接入所需的服务器地址、主机指纹和账户信息由服务端管理员提供。每台设备使用独立密钥。',
+    ],
+    keywords: ['agentdesk', '多 agent', 'electron', 'macos', 'apple silicon', 'windows', 'win-x64', 'dmg', 'exe', 'ssh', '迁移'],
+  },
   {
     key: 'secretary',
     kind: 'software',
@@ -118,21 +166,24 @@ export const releases: ReleaseItem[] = [
     key: 'profit',
     kind: 'software',
     title: '利润助手 v1.0',
-    subtitle: '本地家庭利润记账',
+    subtitle: '家庭利润记账 · 本地版',
     date: '2026 · RELEASE',
     node: 'Node 03',
     icon: Calculator,
-    body: '围绕录入、看板、历史和设置构建的本地记账应用，数据保存在本机 SQLite 文件中，适合记录家庭利润、查看趋势和维护自定义字段。',
-    status: 'Stable',
+    body: '本页提供 v1.0 的 macOS 和 Android 本地记账安装包。GitHub 仓库中的 Windows 和 Android 同步版支持离线记账，联网后通过自建服务同步账目。',
+    status: '本地旧版',
     platform: 'macOS / Android',
     primaryDownload: {
-      label: '下载 macOS DMG (70 MB)',
+      label: '下载 macOS 本地版 DMG (70 MB)',
       href: legacyDownload('/downloads/利润助手-macOS.dmg'),
       sha256: 'a5f38e7824293ff101218c6c788f91a0cf4dde534e3b2fd4526db79b36cac7e5',
     },
     links: [
-      { label: 'macOS ZIP (62 MB)', href: legacyDownload('/downloads/利润助手-macOS.zip'), sha256: '43fc9b5b785bf440b6f660adb3ed900e759d04fcd841de829afa52cb32cdca90' },
-      { label: 'Android APK (26 MB)', href: githubAsset('release-assets/利润助手-Android-debug.apk'), sha256: '8979e07abaf47f10ed1fe295052c1d6427c9c1d072932df7f1c8f8119d1f5c05' },
+      { label: 'macOS 本地版 ZIP (62 MB)', href: legacyDownload('/downloads/利润助手-macOS.zip'), sha256: '43fc9b5b785bf440b6f660adb3ed900e759d04fcd841de829afa52cb32cdca90' },
+      { label: 'Android 本地版调试 APK (26 MB)', href: githubAsset('release-assets/利润助手-Android-debug.apk'), sha256: '8979e07abaf47f10ed1fe295052c1d6427c9c1d072932df7f1c8f8119d1f5c05' },
+    ],
+    resources: [
+      { label: 'Windows 构建记录（下载需登录 GitHub）', href: 'https://github.com/miller7-lan/program/actions/runs/45390295149' },
     ],
     specs: [
       { label: '数据存储', value: '本地 SQLite', icon: Database },
@@ -145,7 +196,7 @@ export const releases: ReleaseItem[] = [
       '灵活字段：支持自定义字段和利润计算口径。',
       '趋势看板：录入、历史、统计视图围绕日常记账闭环设计。',
     ],
-    keywords: ['profit', '利润助手', '记账', '家庭利润', 'sqlite', 'macos', 'android', 'apk', '本地应用'],
+    keywords: ['profit', '利润助手', '记账', '家庭利润', 'sqlite', 'macos', 'android', 'apk', '本地应用', 'windows', '同步'],
   },
   {
     key: 'localMonitor',
@@ -287,7 +338,7 @@ export const releases: ReleaseItem[] = [
     title: '后续更新方向',
     subtitle: '维护与发行计划',
     date: 'NEXT ORBIT',
-    node: 'Node 07',
+    node: 'Node 08',
     icon: ArrowDownToLine,
     body: '后续会优先补齐版本提示、自动更新体验，以及更多本地工具的发行包整理。',
     status: 'Planning',

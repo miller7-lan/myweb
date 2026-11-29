@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { createPortal } from 'react-dom';
-import { ArrowDownToLine, CheckCircle2, Search, X } from 'lucide-react';
+import { ArrowDownToLine, CheckCircle2, ExternalLink, Search, X } from 'lucide-react';
 import { isReleaseKey, releases, type ReleaseDownload, type ReleaseKey, type ReleaseKind, type ReleaseScreenshot } from '../../data/releases';
 
 type DownloadNotice = {
@@ -127,14 +127,13 @@ const ReleasePreviewBubble: React.FC<{
 export const OrbitContent: React.FC = () => {
   const [activeRelease, setActiveRelease] = useState<ReleaseKey>(() => {
     const preferredTab = window.sessionStorage.getItem('preferredOrbitTab');
-    return preferredTab && isReleaseKey(preferredTab) ? preferredTab : 'secretary';
-  });
-  const [activeKind, setActiveKind] = useState<ReleaseKind>(() => {
-    const preferredTab = window.sessionStorage.getItem('preferredOrbitTab');
     return preferredTab && isReleaseKey(preferredTab)
-      ? releases.find((release) => release.key === preferredTab)?.kind ?? 'software'
-      : 'software';
+      ? preferredTab
+      : (releases.find((release) => release.kind === 'software') ?? releases[0]).key;
   });
+  const [activeKind, setActiveKind] = useState<ReleaseKind>(
+    () => releases.find((release) => release.key === activeRelease)?.kind ?? 'software',
+  );
   const [searchQuery, setSearchQuery] = useState('');
 
   const [isScanning, setIsScanning] = useState(false);
@@ -254,6 +253,7 @@ export const OrbitContent: React.FC = () => {
         release.platform,
         release.primaryDownload?.label ?? '',
         ...(release.links ?? []).map((link) => link.label),
+        ...(release.resources ?? []).map((resource) => resource.label),
         ...(release.screenshots ?? []).flatMap((screenshot) => [screenshot.alt, screenshot.caption]),
         ...release.keywords,
         ...(release.scenes ?? []),
@@ -574,6 +574,23 @@ export const OrbitContent: React.FC = () => {
                   className="hover:text-white transition-colors underline underline-offset-4"
                 >
                   {link.label}
+                </a>
+              ))}
+            </div>
+          )}
+
+          {activeItem.resources && (
+            <div className="mt-6 flex flex-wrap gap-4 border-t border-white/[0.07] pt-4 text-sm text-gray-400">
+              {activeItem.resources.map((resource) => (
+                <a
+                  key={resource.href}
+                  href={resource.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 underline underline-offset-4 transition-colors hover:text-white"
+                >
+                  {resource.label}
+                  <ExternalLink size={14} aria-hidden="true" />
                 </a>
               ))}
             </div>

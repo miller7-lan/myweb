@@ -32,7 +32,7 @@ export const skillsData: SkillNode[] = [
     zhName: "项目能力核心",
     type: "core",
     status: "learned",
-    description: "围绕个人项目沉淀出的工程能力：把 AI、桌面工具、数据面板和本地自动化做成可运行、可交付的系统。",
+    description: "围绕桌面开发、Agent 协作、知识检索和跨端应用记录项目实践。",
     x: 0,
     y: 0,
     links: ["branch-lang", "branch-ai", "branch-desktop", "branch-backend", "branch-frontend", "branch-devtools"]
@@ -45,8 +45,8 @@ export const skillsData: SkillNode[] = [
     type: "branch",
     status: "learned",
     description: "项目实现使用最频繁的语言组合。",
-    summary: "Python 是主力工程语言，Swift / C# 承接原生桌面工具，TypeScript / JavaScript 构建网页；Kotlin / Compose 已用于 Android，近期持续练习 C++ 数据结构。",
-    relatedProjects: ["视觉识别系统 3.0", "Dazzle Secretary Pro", "利润助手", "防待机工具集", "代理路线控制台", "内网穿透控制台"],
+    summary: "Python 用于桌面工具与同步服务，TypeScript / JavaScript 用于 Web、Electron 和微信小程序，Swift 与 C# 用于原生桌面工具，Kotlin / Compose 用于 Android。",
+    relatedProjects: ["AgentDesk", "利润助手", "智能照护小程序", "视觉识别系统 3.0", "Dazzle Secretary Pro", "防待机工具集", "代理路线控制台", "内网穿透控制台"],
     nextSteps: ["把 TypeScript 严格模式贯穿到更多前端工具", "为 Swift 桌面工具沉淀可复用模块", "继续练习 C++ 栈、队列、链表与边界条件"],
     x: -75,
     y: -130,
@@ -59,7 +59,7 @@ export const skillsData: SkillNode[] = [
     type: "skill",
     status: "learned",
     description: "贯穿 AI 原型、OCR 处理、桌面壳、后端服务、数据分析和本地工具的主力语言。",
-    practice: ["用 Python 串起 K210 训练/转换、OCR 解析、Streamlit 工具、FastAPI 服务和本地 SQLite 数据。", "把一次性的脚本需求沉淀为可复用的桌面或网页工具；近期通过课程实验复习高阶函数、闭包和装饰器。"],
+    practice: ["用 Python 串起 K210 训练与转换、OCR 解析、Streamlit 工具、FastAPI 服务和本地 SQLite 数据。", "利润助手用 PySide6 构建桌面应用、用 openpyxl 导出 Excel，并通过 Python 标准库实现自托管 HTTPS 同步服务。"],
     relatedProjects: ["视觉识别系统 3.0", "Dazzle Secretary Pro", "利润助手", "Tokens Monitor", "DevEnv Master", "内网穿透控制台"],
     nextSteps: ["强化异步任务、后台进程和日志体系", "整理通用 CLI / 配置 / 本地数据目录模板"],
     x: -150,
@@ -72,9 +72,9 @@ export const skillsData: SkillNode[] = [
     zhName: "Web 交互语言",
     type: "skill",
     status: "learning",
-    description: "用于构建个人作品集、前端控制台、状态驱动 UI 和浏览器端可视化。",
-    practice: ["用 React、Zustand、Three.js 和 Tailwind 构建 Galaxy 作品集。", "用 Vue 3 和 Element Plus 构建桌面控制台前端。"],
-    relatedProjects: ["Galaxy 个人作品集", "内网穿透控制台"],
+    description: "用于 Web 界面、Electron 桌面开发与微信小程序交互。",
+    practice: ["在 AgentDesk 中构建本地 Agent 会话工作台，在智能照护小程序中用 JavaScript 实现照护交互原型。", "用 React、Zustand、Three.js 和 Tailwind 构建 Galaxy 作品集，用 Vue 3 和 Element Plus 构建桌面控制台前端。"],
+    relatedProjects: ["AgentDesk", "智能照护小程序", "Galaxy 个人作品集", "内网穿透控制台"],
     nextSteps: ["补齐复杂表单、数据缓存和前端测试", "把项目数据抽成更稳定的 typed schema"],
     x: -265,
     y: -250,
@@ -126,12 +126,12 @@ export const skillsData: SkillNode[] = [
   {
     id: "branch-ai",
     name: "AI & Models",
-    zhName: "AI 视觉与模型应用",
+    zhName: "AI、模型与 Agent",
     type: "branch",
     status: "learned",
-    description: "从边缘视觉到 OCR 与本地 LLM 的项目能力。",
-    summary: "以 K210 视觉、OCR 和 Ollama 本地工作流为基础，近期学习销量预测与模型评估，并规划政务多 Agent 的知识更新与协作。",
-    relatedProjects: ["视觉识别系统 3.0", "Dazzle Secretary Pro", "代理路线控制台"],
+    description: "边缘视觉、OCR、本地模型和 Agent 工作流的项目实践。",
+    summary: "AgentDesk 集中管理多个编码工具的会话。政务资产认知与可进化决策智能体在团队初赛提交版中实践跨文档检索、引用核验与补检索。",
+    relatedProjects: ["AgentDesk", "政务资产认知与可进化决策智能体", "视觉识别系统 3.0", "Dazzle Secretary Pro", "代理路线控制台"],
     nextSteps: ["做模型评估面板", "打通 ONNX / TFLite / kmodel 的转换记录", "把 OCR 纠错沉淀成可复用模块"],
     x: 75,
     y: -130,
@@ -215,12 +215,25 @@ export const skillsData: SkillNode[] = [
     type: "branch",
     status: "learned",
     description: "把工具做成普通用户能启动、能配置、能长期使用的桌面软件。",
-    summary: "覆盖 PySide6 / PyQt6 / pywebview / Swift AppKit / WPF，多数项目都围绕本地数据、系统能力和低摩擦启动体验展开。",
-    relatedProjects: ["利润助手", "爬虫小程序", "内网穿透控制台", "代理路线控制台", "防待机工具集"],
+    summary: "以 Electron 和 Node.js 构建本地 Agent 工作台，以 PySide6、PyQt6、pywebview、Swift AppKit 与 WPF 构建桌面工具。",
+    relatedProjects: ["AgentDesk", "利润助手", "爬虫小程序", "内网穿透控制台", "代理路线控制台", "防待机工具集"],
     nextSteps: ["统一本地配置、日志和自动更新策略", "完善多平台打包与发布体验"],
     x: 150,
     y: 0,
-    links: ["pyside", "pyqt", "pywebview", "native-system"]
+    links: ["pyside", "pyqt", "pywebview", "native-system", "electron"]
+  },
+  {
+    id: "electron",
+    name: "Electron / Node.js",
+    zhName: "Agent 桌面工作台",
+    type: "skill",
+    status: "learning",
+    description: "在开发与自测中的 AgentDesk 里组织桌面界面、本地进程和编码会话。",
+    practice: ["在同一工作台连接四种编码工具，实时呈现会话输出。", "将会话管理留在本地桌面，支持通过 SSH 连接远程工作环境。"],
+    relatedProjects: ["AgentDesk"],
+    x: 250,
+    y: 115,
+    links: []
   },
   {
     id: "pyside",
@@ -285,8 +298,8 @@ export const skillsData: SkillNode[] = [
     type: "skill",
     status: "learned",
     description: "把 Python 工具打包成独立应用，降低运行环境门槛。",
-    practice: ["用于利润助手和内网穿透控制台的桌面分发。"],
-    relatedProjects: ["利润助手", "内网穿透控制台"],
+    practice: ["用于利润助手和内网穿透控制台的桌面分发，也用于生成校园网开机任务可直接调用的 EXE。"],
+    relatedProjects: ["利润助手", "内网穿透控制台", "Windows 校园网自连工具"],
     nextSteps: ["优化体积、启动速度和签名流程"],
     x: 365,
     y: -60,
@@ -300,7 +313,7 @@ export const skillsData: SkillNode[] = [
     type: "branch",
     status: "learned",
     description: "本地服务、实时推送、数据库和可观察数据面板。",
-    summary: "项目实践以 FastAPI / SQLite / SQLAlchemy / WebSocket 为主；近期学习 Java Web 与 Spring Boot 的分层、数据访问和接口调试，完整实战仍在推进。",
+    summary: "用 FastAPI 和 WebSocket 组织本地监测服务，用 SQLite 支撑利润助手离线记账及跨端同步，并持续学习 Java Web 与 Spring Boot。",
     relatedProjects: ["Tokens Monitor", "视觉识别系统 3.0", "利润助手"],
     nextSteps: ["统一 API 错误模型", "完善迁移和数据备份", "补齐端到端测试"],
     x: -150,
@@ -327,8 +340,8 @@ export const skillsData: SkillNode[] = [
     zhName: "本地数据库",
     type: "skill",
     status: "learned",
-    description: "适合个人工具和本地应用的轻量持久化方案。",
-    practice: ["利润助手将账目保存在本机 SQLite 文件。", "Tokens Monitor 自动创建本地数据库并写入 token 消耗日志。"],
+    description: "用于本地应用的数据持久化、离线写入和跨端迁移。",
+    practice: ["利润助手桌面与 Android 端使用兼容的 SQLite 数据结构，支持同步的版本可离线写入，并按账目日期处理同步冲突。", "Tokens Monitor 自动创建本地数据库并写入 token 消耗日志。"],
     relatedProjects: ["利润助手", "Tokens Monitor"],
     nextSteps: ["完善 schema migration", "增加导入导出和自动备份"],
     x: -285,
@@ -371,12 +384,25 @@ export const skillsData: SkillNode[] = [
     type: "branch",
     status: "learning",
     description: "作品集和控制台界面的视觉、状态和交互层。",
-    summary: "以 React / Three.js / Tailwind 打造沉浸式个人网站，以 Vue 3 / Element Plus 构建工具控制台。",
-    relatedProjects: ["Galaxy 个人作品集", "内网穿透控制台"],
+    summary: "以 React、Three.js 和 Tailwind 构建个人作品集，以 Vue 3 和 Element Plus 构建控制台，并用微信原生小程序制作智能照护交互原型。",
+    relatedProjects: ["智能照护小程序", "Galaxy 个人作品集", "内网穿透控制台"],
     nextSteps: ["做移动端交互细节和性能预算", "补齐 Playwright 视觉回归", "把内容数据进一步模块化"],
     x: 75,
     y: 130,
-    links: ["html", "react", "vue"]
+    links: ["html", "react", "vue", "wechat-miniprogram"]
+  },
+  {
+    id: "wechat-miniprogram",
+    name: "WeChat Mini Program",
+    zhName: "微信原生小程序",
+    type: "skill",
+    status: "learning",
+    description: "用微信原生小程序制作智能照护的界面与交互原型。",
+    practice: ["用 WXML、WXSS 与 JavaScript 实现健康状态、用药提醒和 SOS 交互。", "在原型中模拟设备配对和通话，并用接口文档定义后端与硬件的对接方式。"],
+    relatedProjects: ["智能照护小程序"],
+    x: 273,
+    y: 220,
+    links: []
   },
   {
     id: "html",
@@ -470,12 +496,25 @@ export const skillsData: SkillNode[] = [
     type: "branch",
     status: "learned",
     description: "围绕本地环境、代理路线、端口、下载和项目清理的工程效率工具。",
-    summary: "从本地环境与网络工具，延伸到可复用的 Codex Skills、多 Agent 工作区和 Git worktree；重点是可重复执行、隔离改动与验证结果。",
-    relatedProjects: ["DevEnv Master", "代理路线控制台", "内网穿透控制台", "爬虫小程序"],
+    summary: "用伪终端承载本地编码会话，用 Git worktree 隔离改动，实践可复用的 Codex Skills 和 GitHub Actions 构建验证。",
+    relatedProjects: ["AgentDesk", "利润助手", "Windows 校园网自连工具", "Universal Codex Multi-Agent Workspace", "DevEnv Master", "代理路线控制台", "内网穿透控制台", "爬虫小程序"],
     nextSteps: ["统一 dry-run 预览和危险操作确认", "把测速、扫描、清理结果导出成报告", "加入更多自动化测试"],
     x: -75,
     y: 130,
-    links: ["streamlit", "pathlib", "networking", "git", "codex-skills"]
+    links: ["streamlit", "pathlib", "networking", "git", "codex-skills", "terminal-pty"]
+  },
+  {
+    id: "terminal-pty",
+    name: "node-pty / xterm.js",
+    zhName: "终端会话与输出",
+    type: "skill",
+    status: "learning",
+    description: "用 node-pty 启动本地伪终端进程，由 xterm.js 接收并显示实时输出。",
+    practice: ["在 AgentDesk 中提供可交互的编码工具会话，并将终端输出嵌入桌面工作台。"],
+    relatedProjects: ["AgentDesk"],
+    x: -305,
+    y: 340,
+    links: []
   },
   {
     id: "streamlit",
@@ -508,12 +547,12 @@ export const skillsData: SkillNode[] = [
   {
     id: "networking",
     name: "Networking & Proxy",
-    zhName: "网络代理与端口",
+    zhName: "网络连接与代理",
     type: "skill",
     status: "learning",
-    description: "围绕 HTTP/SOCKS 代理端口、目标测速、隧道生命周期和下载路线生成的网络工具能力。",
-    practice: ["检测 Shadowrocket 端口状态，对 GitHub、npm、PyPI、Google AI 等目标做直连/代理测速。", "管理 Cloudflare Tunnel、Pinggy 等本地端口公网映射。"],
-    relatedProjects: ["代理路线控制台", "内网穿透控制台"],
+    description: "用于连接状态检测、代理测速和隧道管理。",
+    practice: ["检测代理端口状态，对包仓库等目标做直连与代理测速。", "管理 Cloudflare Tunnel、Pinggy 等本地端口公网映射。", "用 PowerShell 配置 Windows 计划任务，检测校园 Wi-Fi 与联网状态，联网后结束任务。"],
+    relatedProjects: ["代理路线控制台", "内网穿透控制台", "Windows 校园网自连工具"],
     nextSteps: ["补齐失败原因分类", "记录节点表现历史"],
     x: -195,
     y: 320,
@@ -521,13 +560,13 @@ export const skillsData: SkillNode[] = [
   },
   {
     id: "git",
-    name: "Git / Release Hygiene",
-    zhName: "版本与发布纪律",
+    name: "Git / GitHub Actions",
+    zhName: "版本管理与构建验证",
     type: "skill",
     status: "learned",
-    description: "维护项目提交、构建、发布和下载物隔离的基本工程纪律。",
-    practice: ["为作品集准备提交规范和发布前检查，避免临时文件、大体积下载包或未验证改动进入远程仓库。"],
-    relatedProjects: ["Galaxy 个人作品集", "所有本地工具项目"],
+    description: "在项目中管理改动隔离、自动构建与发行校验。",
+    practice: ["AgentDesk 使用 Git worktree 快照，在批准后应用隔离环境中的补丁。", "利润助手在 GitHub Actions 中运行 Windows 构建与测试，并以 --smoke-test 验证打包产物。", "为 Galaxy 作品集校验构建内容和发行文件链接。"],
+    relatedProjects: ["AgentDesk", "利润助手", "Galaxy 个人作品集", "Universal Codex Multi-Agent Workspace"],
     nextSteps: ["为关键项目补齐 CI 检查", "整理每个软件的 release checklist"],
     x: -40,
     y: 295,
@@ -563,7 +602,8 @@ export const skillsData: SkillNode[] = [
     "status": "learning",
     "description": "已在利润助手 Android 端使用 Kotlin 与 Jetpack Compose，持续完善移动端交互与数据流程。",
     "practice": [
-      "使用 Compose 重建手机端账目交互，围绕共享 SQLite 数据库延续桌面工作流。"
+      "使用 Jetpack Compose 与 Material 3 构建移动账目界面，延续兼容桌面端的 SQLite 数据结构。",
+      "使用 Kotlin Coroutines 和 OkHttp 组织 Android 端同步请求。"
     ],
     "relatedProjects": [
       "利润助手"
@@ -623,25 +663,39 @@ export const skillsData: SkillNode[] = [
   },
   {
     "id": "multi-agent",
-    "name": "Multi-Agent / Knowledge",
-    "zhName": "政务多 Agent 协作规划",
+    "name": "Multi-Agent Workflows",
+    "zhName": "Agent 协作与编排",
     "type": "skill",
-    "status": "locked",
-    "description": "处于方案设计阶段：主 Agent 更新政策知识，子 Agent 分别面向群众与工作人员提供辅助。",
+    "status": "learning",
+    "description": "在桌面编码会话与政务知识问答两个场景中实践 Agent 协作。",
     "practice": [
-      "已梳理角色分工、共享知识版本、变更影响和依据溯源的方案。",
-      "计划通过 MCP 工具与 Skills 组织解析、查询和核验流程，尚未作为已交付系统展示。"
+      "在开发与自测中的 AgentDesk 集中管理编码会话、工作区快照与补丁审批。",
+      "在政务资产认知与可进化决策智能体团队初赛提交版 V4.0.2 中，组织冻结语料上的跨文档检索、引用核验和证据补检索。"
     ],
     "relatedProjects": [
-      "政务多 Agent 方案（规划中）"
+      "AgentDesk",
+      "政务资产认知与可进化决策智能体"
     ],
     "nextSteps": [
-      "选定一个事项群，整理带来源的政策样本",
-      "验证版本更新、受影响任务重算和人工复核闭环"
+      "补充会话恢复与补丁审批的回归场景",
+      "继续对照样本评估检索覆盖和引用准确性"
     ],
     "x": 315,
     "y": -190,
-    "links": []
+    "links": ["nexent-mcp"]
+  },
+  {
+    id: "nexent-mcp",
+    name: "Nexent / MCP",
+    zhName: "知识检索与引用核验",
+    type: "skill",
+    status: "learning",
+    description: "结合 Nexent 与 MCP 工具组织政务资料检索与证据核验。",
+    practice: ["从冻结语料中跨文档查找证据，按回答中的具体主张核验引用，并对证据不足的主张发起补检索。"],
+    relatedProjects: ["政务资产认知与可进化决策智能体"],
+    x: 360,
+    y: -245,
+    links: []
   },
   {
     "id": "codex-skills",

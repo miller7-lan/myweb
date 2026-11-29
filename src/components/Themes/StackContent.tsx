@@ -36,7 +36,7 @@ export const StackContent: React.FC = () => {
         <span className="block text-xl text-gray-400 font-extralight tracking-widest mb-3">技术栈 · {view === 'graph' ? '关系图谱' : '技能星图'}</span>
         
         <p className="text-xs text-gray-500 font-light max-w-2xl leading-relaxed tracking-wide mb-3">
-          从已交付的工具，到正在学习的 Java 后端、C++ 数据结构与销量预测，记录持续扩展的技术路径。
+          近期项目涵盖 Electron 桌面工作台、Agent 知识检索与引用核验、微信小程序和跨端账本同步。点击节点可查看具体实践。
         </p>
 
         <div className="flex flex-wrap gap-3">

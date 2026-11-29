@@ -10,6 +10,16 @@ const scripts = await Promise.all(
 const bundle = scripts.join('\n');
 
 const requiredContent = [
+  'AgentDesk v0.2.7',
+  'AgentDesk-0.2.7-arm64.dmg',
+  'AgentDesk-0.2.7-ac66d01-setup.exe',
+  'Windows 构建记录（下载需登录 GitHub）',
+  '政务资产认知与可进化决策智能体',
+  'V4.0.2 初赛提交版',
+  '智能照护小程序',
+  'Windows 校园网自连工具',
+  'Nexent / MCP',
+  'node-pty / xterm.js',
   'TokenBar v0.1.0',
   'Native Codex Token Usage · macOS Menu Bar / Windows Tray',
   'TokenBar 项目',

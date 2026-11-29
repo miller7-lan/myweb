@@ -43,9 +43,9 @@ const operatingPrinciples = [
 ];
 
 const currentFocus = [
-  'Codex Skills、本地模型与多 Agent 工作流',
-  'Java / Spring Boot 与 C++ 数据结构学习',
-  '销量预测、特征工程与模型评估',
+  'Electron 跨平台桌面应用与多 Agent 协作',
+  'Nexent / MCP 跨文档检索与证据核验',
+  'Kotlin / Compose、SQLite 与离线优先同步',
 ];
 
 const identitySignals: Array<{
@@ -59,9 +59,9 @@ const identitySignals: Array<{
 ];
 
 const currentMissions = [
-  '把 Java Web 分层知识落到小型 Spring Boot 实战，继续练习 C++ 栈、队列与链表。',
-  '复现销量预测基线，理解时间切分、特征含义和误差，让模型结果经得起检查。',
-  '规划政务多 Agent 的知识更新与协作闭环，继续沉淀可复用的 Codex Skills。',
+  '迭代 AgentDesk 的桌面会话、共享终端和独立工作树交付流程。',
+  '在政务知识问答项目中完善引用核验、补查和可复现评测。',
+  '在利润助手中维护离线记账、跨端公式一致性和 Windows 打包自检。',
 ];
 
 const growthMilestones = [

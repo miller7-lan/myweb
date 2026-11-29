@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import gsap from 'gsap';
-import { Activity, ArrowRight, Bot, Calculator, ChartNoAxesColumnIncreasing, Cpu, Eye, FolderSearch, MailSearch, Moon, Network, Route, Search, SearchCode, X, type LucideIcon } from 'lucide-react';
+import { Activity, ArrowRight, Bot, Calculator, ChartNoAxesColumnIncreasing, Cpu, Eye, FolderSearch, HeartPulse, MailSearch, Moon, Network, Route, Search, SearchCode, Terminal, Wifi, Workflow, X, type LucideIcon } from 'lucide-react';
 import { useGalaxyStore } from '../../store/useGalaxyStore';
 import type { DownloadableReleaseKey } from '../../data/releases';
 import { visibleBySort, type CreationAddon } from '../../data/siteContent';
@@ -21,6 +21,45 @@ type Project = {
 };
 
 const projects: Project[] = [
+  {
+    title: 'AgentDesk',
+    subtitle: '多 Agent 编程工作台 · macOS / Windows',
+    icon: Terminal,
+    desc: '在一个桌面工作台里连接 Codex、Claude Code、Grok Build 和 Antigravity，把模型会话接到获准访问的本机项目。当前处于持续开发与自用验证阶段。',
+    requirements: [
+      '独立保存各模型会话，流式展示回复与工具执行',
+      '允许用户接管和交还同一个交互式终端',
+      '按依赖组织规划、开发、审查和测试，并保留任务记录',
+    ],
+    problem: '让多个编程助手围绕同一个代码仓库协作，同时让用户看得到执行过程、能接管终端、能审核改动。',
+    design: [
+      'Electron 客户端通过本机 Bridge 访问授权文件和工具链，远端服务管理模型会话与任务调度',
+      '用 node-pty 和 xterm.js 呈现共享终端，支持重连、调整尺寸和中断命令',
+      '用 Git worktree 隔离群聊任务，验证后的补丁经用户确认再应用到本机项目',
+    ],
+    techStack: ['JavaScript', 'Electron', 'Node.js', 'node-pty', 'xterm.js', 'Git worktree', 'SSH'],
+    highlights: ['四种模型 CLI', '终端接管', '隔离开发'],
+    releaseTarget: 'agentDesk',
+  },
+  {
+    title: '政务资产认知与可进化决策智能体',
+    subtitle: '华为 ICT 大赛团队项目 · V4.0.2 初赛提交版',
+    icon: Workflow,
+    desc: '以居民身份证换领的公开材料为试点，使用 Nexent、MCP 工具与 Skills 组织跨文档问答，把检索结果、逐条核验和补查接进同一流程。',
+    requirements: [
+      '从适用范围内的多份材料检索依据，保留可回查的来源',
+      '逐条核对答案与引用，依据缺失时补查或停止作答',
+      '冻结语料、智能体配置和评测输入，便于团队复现同一版本',
+    ],
+    problem: '当同一事项的条件和办理规则分散在多份文件时，如何把答案与可核验的具体证据对应起来。',
+    design: [
+      '将范围判断和初次检索放在作答前，将引用核验、补查和结论取舍放在作答后',
+      '为知识条目记录来源和版本，更新候选进入人工复核',
+      '为提交版本冻结语料，保留对照评测与复现记录',
+    ],
+    techStack: ['Python', 'Nexent', 'MCP', 'Skills', 'Pydantic', 'Docker Compose', 'pytest'],
+    highlights: ['跨文档检索', '逐条核验', '冻结评测'],
+  },
   {
     title: '视觉识别系统 3.0',
     subtitle: 'Awarded Wearable Assistive IoT Device',
@@ -82,23 +121,42 @@ const projects: Project[] = [
   },
   {
     title: '利润助手',
-    subtitle: 'Local Profit Ledger · Desktop / Android',
+    subtitle: '离线优先账本 · 桌面 / Android',
     icon: Calculator,
-    desc: '本地家庭利润记账软件，桌面端与 Android 原生端共用 family_ledger.db，围绕录入、看板、历史、设置和导入导出构建。',
+    desc: '家庭利润记账工具，提供分类录入、利润公式、趋势看板与报表导出。最新源码的 Windows 和 Android 端支持离线记账，联网后可通过自建服务同步。',
     requirements: [
-      '桌面端和 Android 端兼容同一套 SQLite 数据库结构',
+      '通过 SQLite 保留本地账本，支持桌面与 Android 互相导入账本',
       '支持自定义一级/二级分类、可配置利润公式和 Excel 报表导出',
-      'Android 端提供 APK、数据库导入导出和原生手机交互',
+      '联网后同步每日账目、分类和公式，保留被覆盖版本以便追溯',
     ],
-    problem: '把家庭利润记录从零散表格变成一个本地、可配置、能跨桌面和手机使用的轻量系统。',
+    problem: '把零散表格变成桌面和手机都能使用的账本，降低重复录入和手动传文件的成本。',
     design: [
-      '用 SQLite 单文件保证本地私有、备份简单和跨端迁移方便',
-      '桌面端沿用 PySide6 工作流，Android 端使用 Kotlin + Jetpack Compose 重建手机交互',
-      '用白名单公式解析器支持中文字段和四则运算，避免脚本执行风险',
+      '桌面端使用 PySide6 和 openpyxl，Android 端以 Kotlin 和 Jetpack Compose 提供原生交互',
+      '自建 Python 同步服务通过 HTTPS 同步，按日处理冲突并记录历史版本',
+      '用跨端测试核对公式规则，Windows 构建在 GitHub Actions 中运行测试和打包自检',
     ],
-    techStack: ['Python', 'PySide6', 'Kotlin', 'Jetpack Compose', 'SQLite', 'Apache POI'],
-    highlights: ['本地记账', '跨端数据库', 'Android APK'],
+    techStack: ['Python', 'PySide6', 'openpyxl', 'Kotlin', 'Jetpack Compose', 'SQLite', 'GitHub Actions'],
+    highlights: ['离线记账', '可选跨端同步', '公式规则一致性'],
     releaseTarget: 'profit',
+  },
+  {
+    title: '智能照护小程序',
+    subtitle: '微信小程序 · 交互原型',
+    icon: HeartPulse,
+    desc: '面向家属的照护工具原型，集中展示照护对象、服药记录和 SOS 提醒，覆盖新增对象、历史记录和照护设置等流程。',
+    requirements: [
+      '按照护对象组织提醒、历史和联系人',
+      '预览语音提醒、设备配对及 SOS 处理流程',
+      '为后续接入后端和硬件约定数据结构与 API',
+    ],
+    problem: '在接入药盒和告警设备之前，先验证家属从收到提醒到查看状态、联系照护对象的操作流程。',
+    design: [
+      '用微信原生组件实现总览、服药记录和告警等页面',
+      '以模拟记录、设备和通话预览关键交互',
+      '维护前端、后端和数据库的接口文档，供后续联调',
+    ],
+    techStack: ['微信小程序', 'JavaScript', 'WXML', 'WXSS'],
+    highlights: ['照护总览', '提醒与告警', 'API 契约'],
   },
   {
     title: 'Tokens Monitor',
@@ -263,9 +321,32 @@ const projects: Project[] = [
     highlights: ['内网穿透', '桌面控制台', '服务编排'],
     releaseTarget: 'tunnel',
   },
+  {
+    title: 'Windows 校园网自连工具',
+    subtitle: 'wificonnect · Windows 开机联网',
+    icon: Wifi,
+    desc: 'Windows 开机时自动连接已配置的校园 Wi-Fi，并用用户自己的账号完成门户登录，让机器可以在登录界面联网。',
+    requirements: [
+      '在用户登录前由 Windows 计划任务启动',
+      '先检查目标 Wi-Fi 和实际联网状态，再执行登录',
+      '断网时限时重试，联网或超时即退出',
+    ],
+    problem: '让无人值守的 Windows 电脑在重启后恢复校园网连接，减少必须到现场登录的情况。',
+    design: [
+      '用 PowerShell 注册任务并限制配置目录的访问权限',
+      '日志仅记录步骤、结果和耗时，测试使用模拟响应',
+      '用 PyInstaller 打包为可由计划任务启动的 EXE',
+    ],
+    techStack: ['Python', 'requests', 'PowerShell', 'Windows 任务计划程序', 'PyInstaller'],
+    highlights: ['开机自连', '限时重试', '受保护的配置目录'],
+  },
 ];
 
 const projectGuideIds: Record<string, string> = {
+  AgentDesk: 'project-agentdesk',
+  '政务资产认知与可进化决策智能体': 'project-huawei-ict',
+  '智能照护小程序': 'project-smart-care',
+  'Windows 校园网自连工具': 'project-wificonnect',
   '视觉识别系统 3.0': 'project-vision',
   'Dazzle Secretary Pro': 'project-secretary',
   '利润助手': 'project-profit',
@@ -702,7 +783,7 @@ export const CreationsContent: React.FC = () => {
           <span>CREATIONS ARCHIVE</span>
         </div>
         <h2 className="text-4xl md:text-5xl font-light tracking-tight text-white mb-4">精选作品</h2>
-        <p className="text-lg md:text-xl text-gray-400 font-light">只展示项目能力与设计取舍，不提供下载入口。</p>
+        <p className="text-lg md:text-xl text-gray-400 font-light">探索各项目的实现与设计取舍，在项目详情中查看软件发行。</p>
       </div>
 
       <div className="hud-panel mb-8 flex flex-col gap-4 rounded-3xl p-4 md:flex-row md:items-center md:justify-between" data-guide-id="creations-search">
