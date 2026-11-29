@@ -937,12 +937,24 @@ export const GuidePet: React.FC = () => {
   };
 
   const runOpenAction = async (target: GuideTarget) => {
-    window.dispatchEvent(new CustomEvent('galaxy-guide-open', { detail: { target } }));
-    if (target.openAction?.type === 'focus-field') {
-      await wait(250);
-      document.getElementById(target.openAction.value)?.focus();
+    const action = target.openAction;
+    if (!action) return;
+
+    if (action.type === 'focus-field') {
+      const field = await waitForElement(`[id="${action.value}"]`);
+      field?.focus();
+    } else {
+      const themeAnchor = {
+        'open-project': 'creations-search',
+        'select-release': 'orbit-search',
+        'select-skill': 'stack-map',
+      }[action.type];
+      // Theme content loads lazily. Wait for it to mount and register its listener.
+      if (!await waitForElement(`[data-guide-id="${themeAnchor}"]`)) return;
+      await wait(0);
+      window.dispatchEvent(new CustomEvent('galaxy-guide-open', { detail: { target } }));
     }
-    if (target.openAction) await wait(360);
+    await wait(360);
   };
 
   const guideTo = async (targetId: string) => {
