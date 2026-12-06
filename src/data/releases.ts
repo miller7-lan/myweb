@@ -71,7 +71,7 @@ export const releases: ReleaseItem[] = [
     date: '2026.11.18 · RELEASE',
     node: 'Node 07',
     icon: Terminal,
-    body: 'AgentDesk 的 GitHub 公开安装版，支持独立模型会话与多 Agent 群聊。通用安装包为未签名构建。启用会话前需配置兼容的服务端与模型账号，并登记本机设备公钥。',
+    body: '这里提供 GitHub Releases 上的 v0.2.7 公开通用迁移包。GitHub 源码已更新到 0.11.4，近期改动见开发更新日志。通用安装包为未签名构建，启用会话前需配置兼容的服务端与模型账号，并登记本机设备公钥。',
     status: '通用迁移版',
     platform: 'macOS Apple Silicon / Windows x64',
     primaryDownload: {
@@ -99,6 +99,7 @@ export const releases: ReleaseItem[] = [
     resources: [
       { label: '新电脑接入指南', href: 'https://github.com/miller7-lan/agentdesk/blob/v0.2.7-migration/docs/MIGRATION.md' },
       { label: 'GitHub 发行说明', href: 'https://github.com/miller7-lan/agentdesk/releases/tag/v0.2.7-migration' },
+      { label: 'AgentDesk 开发更新日志', href: 'https://github.com/miller7-lan/agentdesk/blob/main/CHANGELOG.md' },
     ],
     scenes: [
       'macOS Apple Silicon 用户可用 DMG 安装，再下载接入配置模板。',

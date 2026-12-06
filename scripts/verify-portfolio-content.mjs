@@ -11,6 +11,9 @@ const bundle = scripts.join('\n');
 
 const requiredContent = [
   'AgentDesk v0.2.7',
+  'GitHub 源码已更新到 0.11.4',
+  '多泳道任务轨迹',
+  'https://github.com/miller7-lan/agentdesk/blob/main/CHANGELOG.md',
   'AgentDesk-0.2.7-arm64.dmg',
   'AgentDesk-0.2.7-ac66d01-setup.exe',
   'Windows 构建记录（下载需登录 GitHub）',

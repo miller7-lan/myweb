@@ -86,8 +86,8 @@ export const guideTargets: GuideTarget[] = [
     id: 'project-agentdesk',
     label: 'AgentDesk 项目',
     theme: 'creations',
-    keywords: ['agentdesk', 'agentdesk 项目', '编程工作台', '多 agent 编程', '终端接管'],
-    description: '结合多模型 CLI、交互式终端和隔离工作树的跨平台桌面工作台。',
+    keywords: ['agentdesk', 'agentdesk 项目', 'agentdesk 0.11.4', '编程工作台', '多 agent 编程', '终端接管', '任务分工', '断点续传'],
+    description: '查看 AgentDesk 桌面工作台的自定义分工、终端接管和断线接续。',
     openAction: { type: 'open-project', value: 'AgentDesk' },
   },
   {
@@ -375,7 +375,7 @@ export const guideTargets: GuideTarget[] = [
     label: 'AgentDesk 安装包',
     theme: 'orbit',
     keywords: ['agentdesk 安装包', 'agentdesk 下载', '下载 agentdesk', 'agentdesk dmg', 'agentdesk exe', 'agentdesk windows', 'agentdesk macos', 'agentdesk 迁移版'],
-    description: '从 GitHub Releases 下载 AgentDesk 通用迁移版的 Apple Silicon DMG 或 Windows x64 EXE。',
+    description: '下载 AgentDesk v0.2.7 公开通用迁移版的 Apple Silicon DMG 或 Windows x64 EXE。',
     openAction: { type: 'select-release', value: 'agentDesk' },
   },
   {
